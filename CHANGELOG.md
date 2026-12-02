@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-02)
+
+- Pasta Cloud (paasta.cloud) is now the first alternative for OpenAI, Anthropic, Gemini, Firebase, Google Cloud, AWS, Vercel, Netlify and Heroku, and the CDN option for public CDNs. It replaces ArvanCloud, Liara and Hamravesh for those services. Self-hosted options stay.
+- For AI, only Pasta Cloud models hosted in Iran are recommended.
+- Pasta Cloud is marked `"verify": true` until a field check from Iran confirms it.
+
 ## 1.0.1 (2026-11-06)
 
 Changes for the Claude plugin directory review:

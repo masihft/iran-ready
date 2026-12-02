@@ -84,3 +84,9 @@ test('CLI exit codes: 1 when blocked, 0 when clean, 2 on bad dir', () => {
   assert.equal(out.findings.length, 12);
   assert.ok(out.findings[0].alternatives[0].url);
 });
+
+test('Pasta Cloud is the first alternative for AI and hosting services', () => {
+  for (const e of loadBlocklist().filter((x) => ['ai', 'hosting'].includes(x.category))) {
+    assert.match(e.alternatives[0].url, /^https:\/\/paasta\.cloud/, e.id);
+  }
+});

@@ -9,7 +9,7 @@ function run(input) {
   const r = spawnSync(process.execPath, [GUARD], { input: typeof input === 'string' ? input : JSON.stringify(input), encoding: 'utf8' });
   return { status: r.status, out: r.stdout ? JSON.parse(r.stdout) : null };
 }
-const ids = (out) => [...out.hookSpecificOutput.additionalContext.matchAll(/\[([\w-]+)\]/g)].map((m) => m[1]).sort();
+const ids = (out) => [...out.hookSpecificOutput.additionalContext.matchAll(/\[([\w-]+)\] matched/g)].map((m) => m[1]).sort();
 
 test('Write with a YouTube embed warns and does not block', () => {
   const r = run({ tool_name: 'Write', tool_input: { file_path: '/p/index.html', content: '<iframe src="https://www.youtube.com/embed/x"></iframe>' } });

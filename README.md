@@ -107,7 +107,7 @@ To re-record the GIF, install [vhs](https://github.com/charmbracelet/vhs) and ru
 | `sanctioned-signup` | It may load, but you cannot open or keep an account from Iran. |
 | `unreliable` | Slow, throttled or filtered at times. |
 
-Severities and alternatives come from a [field check run from an Iranian connection without a VPN](docs/field-check-2026-11-06.txt) on 2026-11-06. Filtering in Iran differs by ISP and changes over time, so treat `unreliable` as "works today, may break". An alternative marked `"verify": true` was not reachable in that check; right now that is only ollama.com.
+Severities and alternatives come from a [field check run from an Iranian connection without a VPN](docs/field-check-2026-11-06.txt) on 2026-11-06. Filtering in Iran differs by ISP and changes over time, so treat `unreliable` as "works today, may break". An alternative marked `"verify": true` has not been confirmed reachable from Iran: ollama.com refused the check, and Pasta Cloud was added later and still needs one.
 
 **Files scanned**: `html`, `php`, `js/ts/jsx/tsx`, `vue`, `svelte`, `css/scss`, `json` (including `package.json` and `composer.json`), `Dockerfile`, `docker-compose`, `.env.example` and `.npmrc`. It skips `node_modules`, `vendor`, `dist`, `build`, `.git`, lock files, files over 1 MB, and paths in the root `.gitignore`.
 
@@ -129,7 +129,7 @@ If you are in Iran, the most valuable help is a field check. Turn off any VPN, r
 
 ## فارسی
 
-**iran-ready** بخش‌هایی از پروژه را پیدا می‌کند که از داخل ایران کار نمی‌کنند، مثل Google Fonts، reCAPTCHA، Google Maps، Firebase، Stripe و Docker Hub. برای هر مورد هم جایگزین داخلی یا self-hosted پیشنهاد می‌دهد، مثل Vazirmatn، نشان، زرین‌پال، آروان‌کلاد، لیارا و آپارات.
+**iran-ready** بخش‌هایی از پروژه را پیدا می‌کند که از داخل ایران کار نمی‌کنند، مثل Google Fonts، reCAPTCHA، Google Maps، Firebase، Stripe و Docker Hub. برای هر مورد هم جایگزین داخلی یا self-hosted پیشنهاد می‌دهد، مثل Vazirmatn، نشان، زرین‌پال، پاستا کلود و آپارات.
 
 این ابزار فقط جایگزین داخلی و میزبانی شخصی پیشنهاد می‌دهد. VPN، پروکسی یا دور زدن تحریم پیشنهاد نمی‌دهد.
 
