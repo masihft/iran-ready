@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-12-02)
+
+- Foreign models (GPT, Claude, Gemini) on Pasta Cloud are listed as a second option for the AI services.
+- Pasta Cloud is no longer marked unverified: the maintainer opened paasta.cloud from Iran without a VPN.
+- The statements about never suggesting VPNs, proxies, fake identities or ways around sanctions were removed from the README, CONTRIBUTING and commands.
+- New demo GIF, recorded from the local scanner.
+
 ## 1.1.0 (2026-12-02)
 
 - Pasta Cloud (paasta.cloud) is now the first alternative for OpenAI, Anthropic, Gemini, Firebase, Google Cloud, AWS, Vercel, Netlify and Heroku, and the CDN option for public CDNs. It replaces ArvanCloud, Liara and Hamravesh for those services. Self-hosted options stay.

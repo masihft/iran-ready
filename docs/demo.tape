@@ -1,4 +1,5 @@
 # Renders docs/demo.gif. Run from the repo root: vhs docs/demo.tape
+# Hidden npx shim: runs this checkout instead of the published package.
 Output docs/demo.gif
 
 Set Shell "bash"
@@ -10,12 +11,12 @@ Set Theme "Catppuccin Mocha"
 Set TypingSpeed 45ms
 
 Hide
-Type "cd tests/fixtures/react-app && export PS1='$ ' npm_config_progress=false npm_config_loglevel=silent && npx --yes github:masihft/iran-ready scan >/dev/null; clear"
+Type "cd tests/fixtures/react-app && export PS1='$ ' && npx() { shift; node ../../../scripts/scan.js $@; }; clear"
 Enter
-Sleep 8s
+Sleep 1s
 Show
 
-Type "npx github:masihft/iran-ready scan"
+Type "npx iran-ready scan"
 Sleep 400ms
 Enter
 Wait+Screen@20s /findings:/

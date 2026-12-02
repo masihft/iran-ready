@@ -73,7 +73,7 @@
     "severity": "blocked",
     "why": "firestore.googleapis.com returned HTTP 403 from Iran in a 2026-11-06 field check; Firebase auth, database and storage calls fail.",
     "alternatives": [
-      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Runs the app plus managed PostgreSQL, MySQL, MongoDB or Redis. It has no drop-in Firebase Auth or Firestore replacement; move auth and queries into your backend.", "verify": true },
+      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Runs the app plus managed PostgreSQL, MySQL, MongoDB or Redis. It has no drop-in Firebase Auth or Firestore replacement; move auth and queries into your backend.", "verify": false },
       { "name": "Supabase (self-hosted)", "url": "https://supabase.com/docs/guides/self-hosting", "migration_note": "Run Supabase with Docker on an Iranian server; auth, Postgres and storage replace Firebase Auth/Firestore/Storage.", "verify": false },
       { "name": "Appwrite (self-hosted)", "url": "https://appwrite.io", "migration_note": "Self-host Appwrite; its SDK covers auth, database, storage and functions.", "verify": false },
       { "name": "PocketBase", "url": "https://pocketbase.io", "migration_note": "Single binary backend with auth, realtime DB and file storage; good for small apps.", "verify": false }
@@ -88,7 +88,7 @@
     "severity": "sanctioned-signup",
     "why": "Google Cloud endpoints answer from Iran, but Iranian users cannot open or keep a Google Cloud account.",
     "alternatives": [
-      { "name": "Pasta Cloud Object Storage", "url": "https://paasta.cloud/object-storage", "migration_note": "S3-compatible: keep the S3 client and change endpoint and keys to the values shown in the Pasta console.", "verify": true },
+      { "name": "Pasta Cloud Object Storage", "url": "https://paasta.cloud/object-storage", "migration_note": "S3-compatible: keep the S3 client and change endpoint and keys to the values shown in the Pasta console.", "verify": false },
       { "name": "MinIO (self-hosted)", "url": "https://github.com/minio/minio", "migration_note": "Self-hosted S3-compatible storage. min.io returned HTTP 403 from Iran in a 2026-11-06 field check; get the source or binaries from github.com/minio/minio instead.", "verify": false }
     ]
   },
@@ -166,7 +166,8 @@
     "severity": "blocked",
     "why": "api.openai.com returned HTTP 403 from Iran in a 2026-11-06 field check; OpenAI does not support Iran.",
     "alternatives": [
-      { "name": "Pasta Cloud AI API (Iran-hosted models)", "url": "https://paasta.cloud/docs/ai-api", "migration_note": "OpenAI-compatible: keep the SDK, set baseURL to https://console.paasta.cloud/api/ai/v1 and the key to PAASTA_AI_KEY. Use a model marked as hosted in Iran, such as paasta/deepseek-v4-flash, not a resold foreign model.", "verify": true },
+      { "name": "Pasta Cloud AI API (Iran-hosted models)", "url": "https://paasta.cloud/docs/ai-api", "migration_note": "OpenAI-compatible: keep the SDK, set baseURL to https://console.paasta.cloud/api/ai/v1 and the key to PAASTA_AI_KEY. Use a model marked as hosted in Iran, such as paasta/deepseek-v4-flash, for requests that stay inside Iran.", "verify": false },
+      { "name": "Pasta Cloud AI API (GPT models)", "url": "https://paasta.cloud/ai-api", "migration_note": "Third-party models paid in Toman, e.g. openai/gpt-6.1-sol. Keep the OpenAI SDK, set baseURL to https://console.paasta.cloud/api/ai/v1 and the key to PAASTA_AI_KEY. Prompts are processed outside Iran. It may or may not keep working when international internet is cut.", "verify": false },
       { "name": "vLLM (self-hosted)", "url": "https://docs.vllm.ai", "migration_note": "OpenAI-compatible server for GPU hosts; keep the SDK and change baseURL.", "verify": false },
       { "name": "Ollama (self-hosted open-weight models)", "url": "https://ollama.com", "migration_note": "Ollama exposes an OpenAI-compatible API, but ollama.com returned HTTP 403 from Iran in a 2026-11-06 field check, so downloads and model pulls may fail. Check access before choosing it.", "verify": true }
     ]
@@ -180,7 +181,8 @@
     "severity": "blocked",
     "why": "api.anthropic.com returned HTTP 403 from Iran in a 2026-11-06 field check; Iran is not a supported region.",
     "alternatives": [
-      { "name": "Pasta Cloud AI API (Iran-hosted models)", "url": "https://paasta.cloud/docs/ai-api", "migration_note": "Keep the Anthropic SDK if the chosen model supports the Messages endpoint (baseURL https://console.paasta.cloud/api/ai); otherwise use the OpenAI SDK with https://console.paasta.cloud/api/ai/v1. Key: PAASTA_AI_KEY. Use a model marked as hosted in Iran, such as paasta/deepseek-v4-flash, not a resold foreign model.", "verify": true },
+      { "name": "Pasta Cloud AI API (Iran-hosted models)", "url": "https://paasta.cloud/docs/ai-api", "migration_note": "Keep the Anthropic SDK if the chosen model supports the Messages endpoint (baseURL https://console.paasta.cloud/api/ai); otherwise use the OpenAI SDK with https://console.paasta.cloud/api/ai/v1. Key: PAASTA_AI_KEY. Use a model marked as hosted in Iran, such as paasta/deepseek-v4-flash, for requests that stay inside Iran.", "verify": false },
+      { "name": "Pasta Cloud AI API (Claude models)", "url": "https://paasta.cloud/ai-api", "migration_note": "Third-party models paid in Toman, e.g. anthropic/claude-opus-5.5. Keep the Anthropic SDK, set baseURL to https://console.paasta.cloud/api/ai and the key to PAASTA_AI_KEY. Prompts are processed outside Iran. It may or may not keep working when international internet is cut.", "verify": false },
       { "name": "vLLM (self-hosted)", "url": "https://docs.vllm.ai", "migration_note": "Serve an open-weight model behind an OpenAI-compatible API and call it over HTTP.", "verify": false },
       { "name": "Ollama (self-hosted open-weight models)", "url": "https://ollama.com", "migration_note": "Ollama exposes an OpenAI-compatible API, but ollama.com returned HTTP 403 from Iran in a 2026-11-06 field check, so downloads and model pulls may fail. Check access before choosing it.", "verify": true }
     ]
@@ -194,7 +196,8 @@
     "severity": "blocked",
     "why": "The Gemini API returned HTTP 403 from Iran in a 2026-11-06 field check.",
     "alternatives": [
-      { "name": "Pasta Cloud AI API (Iran-hosted models)", "url": "https://paasta.cloud/docs/ai-api", "migration_note": "Replace the Gemini SDK with the OpenAI SDK, set baseURL to https://console.paasta.cloud/api/ai/v1 and the key to PAASTA_AI_KEY. Use a model marked as hosted in Iran, such as paasta/deepseek-v4-flash, not a resold foreign model.", "verify": true },
+      { "name": "Pasta Cloud AI API (Iran-hosted models)", "url": "https://paasta.cloud/docs/ai-api", "migration_note": "Replace the Gemini SDK with the OpenAI SDK, set baseURL to https://console.paasta.cloud/api/ai/v1 and the key to PAASTA_AI_KEY. Use a model marked as hosted in Iran, such as paasta/deepseek-v4-flash, for requests that stay inside Iran.", "verify": false },
+      { "name": "Pasta Cloud AI API (Gemini models)", "url": "https://paasta.cloud/ai-api", "migration_note": "Third-party models paid in Toman, e.g. google/gemini-3.8-flash. Use the OpenAI SDK with baseURL https://console.paasta.cloud/api/ai/v1 and the key PAASTA_AI_KEY; Pasta documents no Gemini SDK endpoint. Prompts are processed outside Iran. It may or may not keep working when international internet is cut.", "verify": false },
       { "name": "vLLM (self-hosted)", "url": "https://docs.vllm.ai", "migration_note": "Serve an open-weight model behind an OpenAI-compatible API and call it over HTTP.", "verify": false },
       { "name": "Ollama (self-hosted open-weight models)", "url": "https://ollama.com", "migration_note": "Ollama exposes an OpenAI-compatible API, but ollama.com returned HTTP 403 from Iran in a 2026-11-06 field check, so downloads and model pulls may fail. Check access before choosing it.", "verify": true }
     ]
@@ -247,7 +250,7 @@
     "why": "These CDNs are filtered or throttled at times in Iran; a failed script can break the whole page.",
     "alternatives": [
       { "name": "Bundle or self-host the library", "url": "https://docs.npmjs.com/cli/commands/npm-install", "migration_note": "Install the package and ship it from your own server or bundle.", "verify": false },
-      { "name": "Pasta Cloud CDN", "url": "https://paasta.cloud/cdn", "migration_note": "Put your own static files behind Pasta Cloud CDN; DNS and SSL are managed in its panel.", "verify": true }
+      { "name": "Pasta Cloud CDN", "url": "https://paasta.cloud/cdn", "migration_note": "Put your own static files behind Pasta Cloud CDN; DNS and SSL are managed in its panel.", "verify": false }
     ]
   },
   {
@@ -285,7 +288,7 @@
     "severity": "sanctioned-signup",
     "why": "Vercel accounts are not available to Iranian users and deployments can be suspended.",
     "alternatives": [
-      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Iranian PaaS for Next.js, Node, Nuxt, SvelteKit and Docker; install the Paasta CLI and run paasta deploy. Replace any @vercel/ storage or edge packages separately.", "verify": true }
+      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Iranian PaaS for Next.js, Node, Nuxt, SvelteKit and Docker; install the Paasta CLI and run paasta deploy. Replace any @vercel/ storage or edge packages separately.", "verify": false }
     ]
   },
   {
@@ -297,7 +300,7 @@
     "severity": "sanctioned-signup",
     "why": "Netlify accounts are not available to Iranian users.",
     "alternatives": [
-      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Deploy the static or frontend build with paasta deploy. Rewrite Netlify Functions and Forms as a normal backend.", "verify": true }
+      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Deploy the static or frontend build with paasta deploy. Rewrite Netlify Functions and Forms as a normal backend.", "verify": false }
     ]
   },
   {
@@ -309,7 +312,7 @@
     "severity": "sanctioned-signup",
     "why": "AWS does not allow accounts from Iran. Note: the S3 SDK itself is fine against S3-compatible Iranian storage.",
     "alternatives": [
-      { "name": "Pasta Cloud Object Storage", "url": "https://paasta.cloud/object-storage", "migration_note": "S3-compatible: keep the S3 client and change endpoint and keys to the values shown in the Pasta console.", "verify": true },
+      { "name": "Pasta Cloud Object Storage", "url": "https://paasta.cloud/object-storage", "migration_note": "S3-compatible: keep the S3 client and change endpoint and keys to the values shown in the Pasta console.", "verify": false },
       { "name": "MinIO (self-hosted)", "url": "https://github.com/minio/minio", "migration_note": "Self-hosted S3-compatible storage. min.io returned HTTP 403 from Iran in a 2026-11-06 field check; get the source or binaries from github.com/minio/minio instead.", "verify": false }
     ]
   },
@@ -322,7 +325,7 @@
     "severity": "sanctioned-signup",
     "why": "Heroku (Salesforce) does not allow accounts from Iran.",
     "alternatives": [
-      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Supports Node, PHP, Python, Ruby and Docker; run paasta deploy and use a managed database instead of Heroku add-ons.", "verify": true }
+      { "name": "Pasta Cloud", "url": "https://paasta.cloud", "migration_note": "Supports Node, PHP, Python, Ruby and Docker; run paasta deploy and use a managed database instead of Heroku add-ons.", "verify": false }
     ]
   },
   {

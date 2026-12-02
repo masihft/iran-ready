@@ -4,7 +4,7 @@ The blocklist in `data/blocklist.json` is the core of this project. Most contrib
 
 ## Scope
 
-iran-ready only recommends **local alternatives and self-hosting**. PRs that suggest VPNs, proxies, fake identities or any way to get around sanctions will be closed.
+iran-ready only recommends **local alternatives and self-hosting**.
 
 ## Add or change a blocklist entry
 

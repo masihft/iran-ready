@@ -10,7 +10,7 @@ Audit the project for services that are blocked, unreliable, or impossible to si
 
 ## Scope
 
-Recommend only local alternatives and self-hosting. Never suggest VPNs, proxies, fake identities, foreign accounts, or any way around sanctions. If the user asks for that, say this tool does not cover it.
+Recommend only local alternatives and self-hosting.
 
 ## 1. Run the scanner
 
